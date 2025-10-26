@@ -8,6 +8,7 @@ import parking2 from '../../assets/parking2.jpg';
 import parking3 from '../../assets/parking3.jpg';
 import parking4 from '../../assets/parking4.jpg';
 import parking5 from '../../assets/parking6.jpg';
+import { pre } from 'framer-motion/client';
 
 // Firebase Config
 const firebaseConfig = {
@@ -25,8 +26,8 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 const parkingSlots = [
-  { name: 'A', description: 'Convenient spot near the main entrance.', image: parking1 },
-  { name: 'S', description: 'Shaded area with easy access to elevators.', image: parking2 },
+  { name: 'A', description: 'Convenient spot near the main entrance.', image: parking2 },
+  { name: 'S', description: 'Shaded area with easy access to elevators.', image: parking1 },
   { name: 'D', description: 'Spacious spot near the bike parking zone.', image: parking3 },
   { name: 'F', description: 'Prime location near the exit gate.', image: parking4 },
   { name: 'G', description: 'Close to the charging station for electric vehicles.', image: parking5 },
@@ -53,7 +54,9 @@ const ParkingManagementSystem = () => {
         uid: sessionData.uid,
       }));
     }
-  }, []);
+  }, [
+
+  ]);
 
   const openBookingForm = (slotName) => {
     setSelectedSlot(slotName);
@@ -139,9 +142,15 @@ const ParkingManagementSystem = () => {
       </div>
 
       {isBookingFormOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-800 bg-opacity-50">
-          <div className="w-full max-w-md p-6 bg-white rounded-lg shadow-lg">
-            <h2 className="mb-4 text-2xl font-bold text-gray-800">Book Parking Slot</h2>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-gray-500 bg-opacity-50"
+          onClick={closeBookingForm} // Add this line to close when clicking outside
+        >
+          <div
+            className="w-full max-w-md p-6 bg-white rounded-lg shadow-lg"
+            onClick={(e) => e.stopPropagation()} // Add this to prevent clicks inside from bubbling up
+          >
+            <h2 className="mb-4 text-3xl font-bold text-gray-800">Book Parking Slot</h2>
             <form onSubmit={handleSubmit}>
               <div className="mb-4">
                 <label htmlFor="username" className="block text-sm font-medium text-gray-700">Username</label>
@@ -151,7 +160,7 @@ const ParkingManagementSystem = () => {
                   name="username"
                   value={formData.username}
                   onChange={handleInputChange}
-                  className="block w-full mt-1 border border-gray-300 rounded-md shadow-sm focus:ring-gray-900 focus:border-gray-900"
+                  className="p-2 block w-full mt-1 border border-gray-300 rounded-md shadow-sm focus:ring-gray-900 focus:border-gray-900"
                   required
                 />
               </div>
@@ -163,7 +172,7 @@ const ParkingManagementSystem = () => {
                   name="vehicleName"
                   value={formData.vehicleName}
                   onChange={handleInputChange}
-                  className="block w-full mt-1 border border-gray-300 rounded-md shadow-sm focus:ring-gray-900 focus:border-gray-900"
+                  className="p-2 block w-full mt-1 border border-gray-300 rounded-md shadow-sm focus:ring-gray-900 focus:border-gray-900"
                   required
                 />
               </div>
@@ -175,7 +184,7 @@ const ParkingManagementSystem = () => {
                   name="phoneNumber"
                   value={formData.phoneNumber}
                   onChange={handleInputChange}
-                  className="block w-full mt-1 border border-gray-300 rounded-md shadow-sm focus:ring-gray-900 focus:border-gray-900"
+                  className="p-2 block w-full mt-1 border border-gray-300 rounded-md shadow-sm focus:ring-gray-900 focus:border-gray-900"
                   required
                 />
               </div>
@@ -187,7 +196,7 @@ const ParkingManagementSystem = () => {
                   name="date"
                   value={formData.date}
                   onChange={handleInputChange}
-                  className="block w-full mt-1 border border-gray-300 rounded-md shadow-sm focus:ring-gray-900 focus:border-gray-900"
+                  className="p-2 block w-full mt-1 border border-gray-300 rounded-md shadow-sm focus:ring-gray-900 focus:border-gray-900"
                   required
                 />
               </div>
@@ -198,7 +207,7 @@ const ParkingManagementSystem = () => {
                   name="slotNumber"
                   value={formData.slotNumber}
                   onChange={handleInputChange}
-                  className="block w-full mt-1 border border-gray-300 rounded-md shadow-sm focus:ring-gray-900 focus:border-gray-900"
+                  className="p-2 block w-full mt-1 border border-gray-300 rounded-md shadow-sm focus:ring-gray-900 focus:border-gray-900"
                   required
                 >
                   {[1, 2, 3, 4, 5].map((num) => (
@@ -230,7 +239,7 @@ const ParkingManagementSystem = () => {
         </div>
       )}
 
-      <ToastContainer />
+    <ToastContainer/>
     </div>
   );
 };
