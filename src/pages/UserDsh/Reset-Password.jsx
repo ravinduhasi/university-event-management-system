@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { getAuth, sendPasswordResetEmail } from "firebase/auth";
-import { auth, db } from "../Firebase";
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState("");
@@ -23,7 +22,7 @@ const ForgotPassword = () => {
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-gray-100">
-      <div className="p-8 bg-white rounded-md shadow-md w-96">
+      <div className="p-7 bg-white rounded-md shadow-md w-96">
         <h2 className="mb-6 text-2xl font-bold text-center">Forgot Password</h2>
         <form onSubmit={handlePasswordReset}>
           <div className="mb-4">
